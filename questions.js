@@ -1,0 +1,66 @@
+const sections = [
+  {id:'audio', title:'Comprensión auditiva', short:'Audición', desc:'Escucha las opiniones de cuatro lectores sobre Niebla.', kind:'audio', questions:[
+    ['A1', 'Los cuatro lectores recomiendan la novela sin reservas.', ['Verdadero','Falso'],1,'Fíjate en las reservas y críticas de los lectores.'],
+    ['A2','Lucía leyó el libro por primera vez porque era obligatorio en el instituto.', ['Verdadero','Falso'],0,'Escucha el motivo de su primera lectura.'],
+    ['A3','A Lucía le gustó más la novela cuando la releyó.', ['Verdadero','Falso'],0,'Compara su primera impresión con la segunda.'],
+    ['A4','Javier piensa que la historia de amor es lo mejor del libro.', ['Verdadero','Falso'],1,'Javier destaca otro aspecto de la narración.'],
+    ['A5','A Javier le sorprendió el humor de la obra.', ['Verdadero','Falso'],0,'Presta atención a lo que Javier no esperaba encontrar.'],
+    ['A6','Carmen cree que Unamuno trata a su personaje con crueldad.', ['Verdadero','Falso'],0,'¿Cómo juzga Carmen la actitud del autor hacia Augusto?'],
+    ['A7','Andrés leyó la novela en una sola noche.', ['Verdadero','Falso'],1,'Escucha cuánto tiempo tardó Andrés en leerla.'],
+    ['2','El programa se dedica a…',['una adaptación teatral de la novela','las opiniones de varios lectores','la biografía de Unamuno'],1,'Identifica quiénes intervienen en el programa.'],
+    ['3','En su primera lectura, a Lucía la novela le pareció…',['lenta y confusa','divertida y ligera','triste pero apasionante'],0,'Recuerda los dos adjetivos con los que describe su primera impresión.'],
+    ['4','Lo que más valora Lucía ahora es…',['las descripciones de la ciudad','el personaje de Eugenia','las preguntas que plantea el libro'],2,'Piensa en el efecto intelectual de la lectura.'],
+    ['5','Según Javier, los diálogos…',['son demasiado artificiales','hacen que la lectura sea ágil','interrumpen la acción'],1,'Escucha cómo influyen los diálogos en el ritmo.'],
+    ['6','Carmen es…',['profesora de filosofía','actriz','enfermera'],2,'Presta atención a cómo se presenta Carmen.'],
+    ['7','Al leer el capítulo XXXI, Carmen…',['se puso del lado de Augusto','dio la razón al autor','se aburrió'],0,'¿Con cuál de los dos personajes simpatiza Carmen?'],
+    ['8','Andrés critica sobre todo…',['el final del libro','el lenguaje anticuado','las largas reflexiones del protagonista'],2,'Escucha qué hace más pesada la lectura para Andrés.'],
+    ['9','Al final, Andrés admite que…',['volverá a leer la novela pronto','el encuentro con el autor le impresionó','prefiere la película'],1,'Piensa en la escena del capítulo XXXI.']
+  ]},
+  {id:'gramatica',title:'Léxico y gramática',short:'Gramática',desc:'Completa el relato de Elena Robles con la opción adecuada.',kind:'grammar',questions:[
+    ['10','Elena Robles llevaba tres meses ___ en su última novela.',['trabajar','trabajando','trabajado'],1,'Llevar + período de tiempo + gerundio expresa la duración de una acción.'],
+    ['11','___ abrir, se encontró con un hombre pálido.',['Al','En','Por'],0,'Elige la construcción temporal que equivale a «cuando abrió».'],
+    ['12','—Perdone que ___ sin avisar —dijo él—, pero necesito hablar con usted.',['vengo','viniera','venga'],[2,1],'La expresión «perdone que» exige subjuntivo. El presente es el previsto en la clave; el imperfecto también es posible si se refiere a la llegada ya realizada.'],
+    ['13','Ella lo invitó a pasar, aunque no tenía la menor idea de quién ___.',['era','fuera','sea'],[0,1],'La clave usa el imperfecto de indicativo para identificar al desconocido; el imperfecto de subjuntivo también es admisible en este contexto de desconocimiento.'],
+    ['14','El desconocido se sentó y, sin ___ rodeos, le explicó que se llamaba Tomás.',['andarse con','ponerse a','quedarse en'],0,'Busca la expresión fija que significa hablar directamente.'],
+    ['15','Sabía que ella pensaba ___ morir en el último capítulo.',['dejando','hacerlo','ponerlo'],1,'Usa una perífrasis causativa: hacer + infinitivo.'],
+    ['16','La escritora se quedó ___ piedra.',['como','en','de'],2,'Completa la expresión fija que significa quedarse muy sorprendido.'],
+    ['17','Nadie ___ leído todavía aquellas páginas.',['ha','había','hubiera'],1,'La lectura es anterior a otro momento del pasado: pluscuamperfecto.'],
+    ['18','Si usted ___ lo que es tener tanto miedo, no me haría esto.',['supiera','sabría','sepa'],0,'En una hipótesis irreal: si + imperfecto de subjuntivo, condicional.'],
+    ['19','No es nada personal. La historia lo ___.',['pide que','exige','trata'],1,'El verbo debe significar que la historia lo requiere.'],
+    ['20','¡Pero si es usted ___ la escribe!',['que','cual','quien'],2,'El relativo se refiere a una persona en una estructura enfática.'],
+    ['21','Elena intentó hacerle ___ que un personaje no puede pedir nada.',['ver','mirar','caer'],0,'La locución «hacerle … que» significa hacerle comprender algo.'],
+    ['22','…, ___ cuanto más hablaba, menos segura estaba.',['sino','pero','sino que'],1,'Contrasta una afirmación con otra: conjunción adversativa.'],
+    ['23','Al fin y al cabo, Tomás ___ convertido en alguien con voz propia.',['había vuelto','estaba','se había'],2,'El verbo de cambio es «convertirse en»; aquí va en pluscuamperfecto.'],
+    ['24','Él le rogó que le ___ una segunda oportunidad.',['dé','diera','daría'],1,'Rogar que exige subjuntivo; el verbo principal está en pasado.'],
+    ['25','Le prometió que, ___ sobrevivir, no volvería a quejarse de su destino.',['a pesar de','en lugar de','en caso de'],2,'Necesitas una expresión que introduzca una condición.'],
+    ['26','Cuando el hombre se marchó, ella permaneció un buen rato ___ la pantalla.',['mirando','mirar','mirada'],0,'El gerundio expresa una acción que se prolonga durante ese tiempo.'],
+    ['27','No ___ dejar de pensar en sus palabras.',['sabía','podía','cabía'],1,'La expresión indica que no era capaz de dejar de pensar.'],
+    ['28','¿Y si también a ella alguien ___ estuviera escribiendo?',['le','se','la'],2,'El pronombre sustituye a «a ella» como complemento directo.'],
+    ['29','Aquella noche borró el final y, ___ primera vez en muchos años, se acostó sin saber cómo terminaría su libro.',['por','para','a'],0,'Recuerda la expresión fija de tiempo: … primera vez.']
+  ]},
+  {id:'cultura',title:'Cultura y civilización',short:'Cultura',desc:'Literatura, historia y arte del mundo hispánico.',kind:'culture',questions:[
+    ['30','¿En qué ciudad nació Miguel de Unamuno?',['Salamanca','Bilbao','Madrid'],1,'Busca una ciudad del País Vasco.'],
+    ['31','La Generación del 98 debe su nombre a…',['la pérdida de las últimas grandes colonias de ultramar','el número de sus miembros','la proclamación de la Primera República'],0,'El nombre remite a la crisis española de 1898.'],
+    ['32','Unamuno fue rector de la Universidad de…',['Alcalá','Sevilla','Salamanca'],2,'Fue rector de una universidad histórica de Castilla y León.'],
+    ['33','En 1924, durante la dictadura de Primo de Rivera, Unamuno fue desterrado a…',['Fuerteventura','Mallorca','Ceuta'],0,'Se trata de una isla del archipiélago canario.'],
+    ['34','¿Qué frase se atribuye a Unamuno en 1936?',['¡No pasarán!','Venceréis, pero no convenceréis','Pienso, luego existo'],1,'Contrapone la victoria por la fuerza y la persuasión mediante la razón.'],
+    ['35','¿Quién escribió «La vida es sueño»?',['Lope de Vega','Tirso de Molina','Calderón de la Barca'],2,'Es uno de los grandes dramaturgos del Barroco español; se apellida Calderón.'],
+    ['36','¿En qué obra saben los protagonistas, en la segunda parte, que existe un libro sobre ellos?',['Don Quijote de la Mancha','La Celestina','El Lazarillo de Tormes'],0,'Es la novela de Cervantes publicada en dos partes.'],
+    ['37','¿En qué cuadro aparece el propio pintor trabajando ante el lienzo?',['Guernica','Las meninas','La maja vestida'],1,'Es una obra de Diego Velázquez en el Museo del Prado.'],
+    ['38','¿Quién es el autor del cuento «Continuidad de los parques»?',['Jorge Luis Borges','Gabriel García Márquez','Julio Cortázar'],2,'Es el escritor argentino que también escribió Rayuela.'],
+    ['39','¿Cuál de estas obras es de Unamuno?',['La colmena','San Manuel Bueno, mártir','Platero y yo'],1,'El protagonista es un sacerdote.']
+  ]},
+  {id:'lectura',title:'Comprensión lectora',short:'Lectura',desc:'Responde a partir de tu lectura del capítulo XXXI de Niebla.',kind:'reading',questions:[
+    ['40','Augusto visita al autor para…',['pedirle consejo sobre su decisión','hablar de sus novelas','exigirle dinero'],0,'Piensa en el motivo personal por el que Augusto busca al autor.'],
+    ['41','El narrador subraya el «tú» para…',['mostrar amistad','imponer su autoridad','burlarse de la edad de Augusto'],1,'¿Qué relación de poder establece la forma de tratamiento?'],
+    ['42','«Temblaba como un azogado» significa que temblaba…',['de frío','ligeramente','muchísimo'],2,'Esta comparación intensifica el significado de temblar.'],
+    ['43','En este contexto, «es menester» significa…',['es necesario','es posible','es peligroso'],0,'Es una expresión antigua de necesidad.'],
+    ['44','Según el autor, ¿qué diferencia a Augusto de una persona real?',['Le falta valor','Es un personaje de ficción','Tiene otra religión'],1,'Recuerda la revelación que hace el narrador sobre la naturaleza de Augusto.'],
+    ['45','Augusto sugiere que el autor podría estar equivocado.',['Verdadero','Falso'],0,'Augusto cuestiona la versión del autor.'],
+    ['46','Al narrador le alegra que Augusto recupere vida propia.',['Verdadero','Falso'],1,'Fíjate en la reacción del narrador: ¿alegría o inquietud?'],
+    ['47','Augusto insinúa que Unamuno puede ser un simple pretexto para su historia.',['Verdadero','Falso'],0,'Piensa en la inversión de los papeles de autor y personaje.'],
+    ['48','Augusto pierde los nervios y pide al autor que se calme con él.',['Verdadero','Falso'],1,'¿Quién mantiene la calma y quién se molesta?'],
+    ['49','El autor reconoce que tiene algunas dudas sobre la existencia de Augusto.',['Verdadero','Falso'],1,'Distingue entre una duda y una certeza absoluta.']
+  ]}
+];
+if(typeof module!=='undefined') module.exports=sections;
