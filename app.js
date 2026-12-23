@@ -1,4 +1,14 @@
 'use strict';
+// Seasonal decoration: December 23, 2026 through January 11, 2027 (Moscow time).
+const HOLIDAY_START=Date.parse('2026-12-22T21:00:00Z');
+const HOLIDAY_END=Date.parse('2027-01-11T21:00:00Z');
+function holidayActive(now=Date.now()){return now>=HOLIDAY_START&&now<HOLIDAY_END}
+function updateHoliday(){document.documentElement.classList.toggle('holiday',holidayActive())}
+updateHoliday();
+if(holidayActive()){
+  const holidayTimer=setInterval(()=>{updateHoliday();if(!holidayActive())clearInterval(holidayTimer)},60000);
+}
+
 const KEY='olimpiada-niebla-v1';
 const icons={audio:'♫',gramatica:'Aa',cultura:'◈',lectura:'▤',escritura:'✎'};
 const allQuestions=sections.flatMap(s=>s.questions);
@@ -133,7 +143,7 @@ function readingPassage(index){
 }
 function sectionPage(s){
  const idx=sections.indexOf(s),prev=idx===0?'inicio':sections[idx-1].id,next=idx===sections.length-1?'escritura':sections[idx+1].id;
- const audio=s.kind==='audio'?'<div class="player"><strong>Audio · Opiniones de lectores (2:16)</strong><audio controls preload="metadata" src="audio.mp3">Tu navegador no admite audio.</audio><p>Escucha la grabación. Puedes usar pausa y retroceder.</p></div>':'';
+ const audio=s.kind==='audio'?'<div class="player"><strong>Audio · Opiniones de lectores (2:18)</strong><audio controls preload="metadata" src="audio.mp3?v=4">Tu navegador no admite audio.</audio><p>Escucha la grabación. Puedes usar pausa y retroceder.</p></div>':'';
  const cloze=s.kind==='grammar'?'<details class="cloze" open><summary>Relato con huecos (10–29)</summary>'+clozeText.map(p=>'<p>'+escapeHTML(p).replace(/\((\d+)\) ___/g,'<span class="blank">($1) ___</span>')+'</p>').join('')+'</details>':'';
  $('#main').innerHTML='<header class="page-head"><div class="breadcrumb"><a href="#inicio">Inicio</a> / '+s.short+'</div><h1>'+s.title+'</h1><p>'+s.desc+'</p><div class="section-progress"><span id="section-score"></span><div id="section-track" style="flex:1"></div></div></header>'+audio+cloze+'<p class="instruction">Marca una respuesta y pulsa <strong>Comprobar</strong>. Después de tres respuestas incorrectas en una misma pregunta, aparece una pista. Puedes seguir practicando.</p><div id="questions"></div><p class="instruction" id="section-complete" hidden>✓ Has completado esta sección.</p><div class="pager"><a class="secondary" href="#'+prev+'">← '+(idx===0?'Inicio':sections[idx-1].short)+'</a><a class="primary" href="#'+next+'">'+(idx===sections.length-1?'Escritura':sections[idx+1].short)+' →</a></div>';
  const wrap=$('#questions');
