@@ -116,11 +116,20 @@ const readingPassages = [
 ];
 function readingPassage(index){
   const passage=readingPassages[index];
-  const details=elem('details','cloze');
-  details.open=true;
-  details.append(elem('summary','',passage.label));
-  passage.paragraphs.forEach(p=>details.append(elem('p','',p)));
-  return details;
+  const article=elem('article','q-card reading-passage');
+  article.id='texto-'+(index+1);
+  article.setAttribute('aria-label',passage.label);
+  article.style.borderLeft='5px solid #608747';
+  const heading=elem('h3','subhead',passage.label);
+  heading.style.margin='0 0 15px';
+  article.append(heading);
+  passage.paragraphs.forEach(text=>{
+    const p=elem('p','',text);
+    p.style.lineHeight='1.8';
+    p.style.margin='0 0 12px';
+    article.append(p);
+  });
+  return article;
 }
 function sectionPage(s){
  const idx=sections.indexOf(s),prev=idx===0?'inicio':sections[idx-1].id,next=idx===sections.length-1?'escritura':sections[idx+1].id;
