@@ -92,6 +92,36 @@ function updateSectionProgress(){
  $('#section-track').innerHTML=track(solved(s),s.questions.length);
  const message=$('#section-complete');if(message)message.hidden=solved(s)!==s.questions.length;
 }
+const readingPassages = [
+  {
+    label: 'Fragmento I · Adaptación del capítulo XXXI',
+    paragraphs: [
+      'Augusto visita a don Miguel para consultarle una decisión personal. El escritor le hace ver que conoce incluso los detalles más íntimos de su vida. Augusto se queda sorprendido ante aquellas palabras.',
+      '—Sí —le dije—, tú —y recalqué este tú con un tono autoritario—, vienes a consultarme.',
+      'El pobre hombre temblaba como un azogado. No entendía cómo podía el escritor saber tanto sobre él. Para comprender su situación, es menester distinguir entre la realidad y la ficción.',
+      'El narrador le revela entonces su secreto: Augusto no existe más que como ente de ficción, pues es un personaje de novela, o de nivola, creado por la imaginación del escritor.'
+    ]
+  },
+  {
+    label: 'Fragmento II · Capítulo XXXI',
+    paragraphs: [
+      '—Mire usted bien, don Miguel... no sea que esté usted equivocado y que ocurra precisamente todo lo contrario de lo que usted se cree y me dice.',
+      '—Y ¿qué es lo contrario? —le pregunté alarmado de verle recobrar vida propia.',
+      '—No sea, mi querido don Miguel —añadió—, que sea usted y no yo el ente de ficción, el que no existe en realidad, ni vivo, ni muerto... No sea que usted no pase de ser un pretexto para que mi historia llegue al mundo...',
+      '—¡Eso me faltaba! —exclamé algo molesto.',
+      '—No se exalte usted así, señor de Unamuno —me replicó—, tenga calma. Usted ha manifestado dudas sobre mi existencia...',
+      '—Dudas no —le interrumpí—; certeza absoluta de que tú no existes fuera de mi producción novelesca.'
+    ]
+  }
+];
+function readingPassage(index){
+  const passage=readingPassages[index];
+  const details=elem('details','cloze');
+  details.open=true;
+  details.append(elem('summary','',passage.label));
+  passage.paragraphs.forEach(p=>details.append(elem('p','',p)));
+  return details;
+}
 function sectionPage(s){
  const idx=sections.indexOf(s),prev=idx===0?'inicio':sections[idx-1].id,next=idx===sections.length-1?'escritura':sections[idx+1].id;
  const audio=s.kind==='audio'?'<div class="player"><strong>Audio · Opiniones de lectores (2:16)</strong><audio controls preload="metadata" src="audio.mp3">Tu navegador no admite audio.</audio><p>Escucha la grabación. Puedes usar pausa y retroceder.</p></div>':'';
@@ -100,7 +130,9 @@ function sectionPage(s){
  const wrap=$('#questions');
  s.questions.forEach((q,i)=>{
   if(s.kind==='audio'&&(i===0||i===7))wrap.append(elem('h2','subhead',i===0?'Parte 1 · Verdadero o falso':'Parte 2 · Elige una opción'));
-  if(s.kind==='reading'&&(i===0||i===5))wrap.append(elem('h2','subhead',i===0?'Texto I · Elige una opción':'Texto II · Verdadero o falso'));
+  if(s.kind==='reading'&&(i===0||i===5)){
+    wrap.append(elem('h2','subhead',i===0?'Texto I · Elige una opción':'Texto II · Verdadero o falso'),readingPassage(i===0?0:1));
+  }
   wrap.append(questionCard(q))
  });
  updateSectionProgress();
